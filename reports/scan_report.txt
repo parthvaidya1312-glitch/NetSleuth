@@ -1,0 +1,10 @@
+NETSLEUTH SCAN REPORT
+=====================
+
+Target: 127.0.0.1
+Port Range: 7990-8080
+Scan Time: 2026-12-24 10:53:18
+
+OPEN PORTS
+----------
+Port: 8000 | Service: unknown | Banner: Server: SimpleHTTP/0.6 Python/3.14.7

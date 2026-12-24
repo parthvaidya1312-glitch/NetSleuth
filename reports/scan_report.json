@@ -1,0 +1,13 @@
+{
+    "target": "127.0.0.1",
+    "start_port": 7990,
+    "end_port": 8080,
+    "scan_time": "2026-12-24 10:53:18",
+    "open_ports": [
+        {
+            "port": 8000,
+            "service": "unknown",
+            "banner": "Server: SimpleHTTP/0.6 Python/3.14.7"
+        }
+    ]
+}
