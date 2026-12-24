@@ -8,8 +8,12 @@ def get_service_name(port):
         return "unknown"
 
 host = input("Enter target IP: ")
-start_port = int(input("Enter starting port: "))
-end_port = int(input("Enter ending port: "))
+try:
+    start_port = int(input("Enter starting port: "))
+    end_port = int(input("Enter ending port: "))
+except ValueError:
+    print("Ports must be numbers!")
+    exit()
 
 if start_port > end_port:
     print("Invalid port range!")
