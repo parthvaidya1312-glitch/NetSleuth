@@ -7,10 +7,17 @@ def get_service_name(port):
     except OSError:
         return "unknown"
 
+host = input("Enter target IP: ")
+start_port = int(input("Enter starting port: "))
+end_port = int(input("Enter ending port: "))
 
-host = "127.0.0.1"
-start_port = 7995
-end_port = 8085
+if start_port > end_port:
+    print("Invalid port range!")
+    exit()
+
+if start_port < 1 or start_port > 65535 or end_port < 1 or end_port > 65535:
+    print("Invalid port number! Use ports between 1 and 65535.")
+    exit()
 
 print("Scanning", host, "from port", start_port, "to", end_port)
 
