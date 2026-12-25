@@ -1,5 +1,6 @@
 import socket
 import json
+import os
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 
@@ -128,6 +129,10 @@ report_data = {
     "scan_time": scan_time,
     "open_ports": open_ports
 }
+
+
+# Make sure the reports folder exists
+os.makedirs("reports", exist_ok=True)
 
 
 # Save TXT report
