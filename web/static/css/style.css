@@ -22,6 +22,7 @@ body {
     padding: 30px 20px;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 }
 
 .logo {
@@ -43,7 +44,6 @@ body {
     margin-bottom: 10px;
     border-radius: 8px;
     color: #cbd5e1;
-    cursor: pointer;
     transition: 0.3s;
 }
 
@@ -56,10 +56,18 @@ body {
     color: white;
 }
 
+.sidebar a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    width: 100%;
+}
+
 .sidebar-footer {
     margin-top: auto;
     color: #64748b;
     font-size: 12px;
+    line-height: 1.8;
 }
 
 /* Main Dashboard */
@@ -88,7 +96,7 @@ body {
     color: #94a3b8;
 }
 
-/* Project Status */
+/* Status */
 
 .status {
     background: #17243b;
@@ -107,7 +115,7 @@ body {
     margin-right: 8px;
 }
 
-/* Dashboard Cards */
+/* Cards */
 
 .cards {
     display: grid;
@@ -175,6 +183,28 @@ body {
     font-size: 13px;
 }
 
+/* About Page */
+
+.about-heading {
+    margin-top: 30px;
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.tech-list span {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #38bdf8;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
 /* Footer */
 
 footer {
@@ -190,6 +220,10 @@ footer {
     .cards {
         grid-template-columns: 1fr;
     }
+
+    .dashboard {
+        padding: 30px;
+    }
 }
 
 @media (max-width: 600px) {
@@ -200,10 +234,25 @@ footer {
     .sidebar {
         width: 100%;
         min-height: auto;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar li {
+        margin-bottom: 5px;
     }
 
     .sidebar-footer {
-        margin-top: 20px;
+        margin-top: 15px;
     }
 
     .dashboard {
@@ -213,11 +262,22 @@ footer {
     .topbar h1 {
         font-size: 24px;
     }
+
+    .welcome-panel {
+        padding: 22px;
+    }
 }
 
-.sidebar a {
+
+/* Navigation Click Area Fix */
+
+.sidebar li {
+    padding: 0;
+}
+
+.sidebar li a {
     display: block;
-    color: inherit;
-    text-decoration: none;
     width: 100%;
+    padding: 15px;
+    border-radius: 8px;
 }
