@@ -1,31 +1,41 @@
 # 🔍 NetSleuth
 
-**A Python-based multithreaded TCP port scanner with service identification, banner grabbing, and automated scan reports.**
+**A Python-based network security learning project focused on network discovery concepts, service identification, and assessment reporting.**
 
-NetSleuth is a beginner-friendly network scanning project inspired by tools like Nmap. It helps users identify open TCP ports on a target host and collect basic service information.
+NetSleuth is a beginner-friendly cybersecurity project inspired by network assessment tools. It is being developed to help understand networking, Python programming, security observations, and report presentation.
 
-## ✨ Features
+## ✨ Project Features
 
-- **TCP Port Scanning:** Detect open TCP ports.
-- **Multithreading:** Scan multiple ports concurrently using Python's ThreadPoolExecutor.
-- **Service Identification:** Identify common service names using the system's service database.
-- **Banner Grabbing:** Retrieve basic banner information from accessible services.
-- **Input Validation:** Validate port numbers and port ranges.
-- **TXT Reports:** Save scan results in readable text format.
-- **JSON Reports:** Export structured scan results in JSON format.
+- **Network Scanning:** Basic TCP port-scanning functionality.
+- **Multithreading:** Concurrent task execution using Python's ThreadPoolExecutor.
+- **Service Identification:** Basic service-name identification.
+- **Banner Grabbing:** Best-effort collection of service banner information.
+- **Input Validation:** Basic validation for user inputs.
+- **TXT Reports:** Human-readable report generation.
+- **JSON Reports:** Structured report generation.
+- **Web Dashboard:** Static frontend preview for project information and report presentation.
+
+> **Note:** The web dashboard is currently a frontend preview and is not integrated with the command-line project functionality.
 
 ## 🛠️ Technologies Used
 
 - Python 3
+- HTML5
+- CSS3
+- JavaScript
 - Socket Programming
-- ThreadPoolExecutor
 - JSON
 - Linux / Kali Linux
+- Git and GitHub
 
 ## 📁 Project Structure
 
 ```text
 NetSleuth/
+│
+├── learning/
+│   ├── flask-practice/
+│   └── database-practice/
 │
 ├── netsleuth/
 │   └── scanner.py
@@ -33,6 +43,16 @@ NetSleuth/
 ├── reports/
 │   ├── scan_report.txt
 │   └── scan_report.json
+│
+├── web/
+│   ├── templates/
+│   │   ├── index.html
+│   │   ├── reports.html
+│   │   └── about.html
+│   │
+│   └── static/
+│       └── css/
+│           └── style.css
 │
 ├── README.md
 └── LICENSE
@@ -46,70 +66,71 @@ Clone the repository:
 git clone https://github.com/parthvaidya1312-glitch/NetSleuth.git
 ```
 
-Navigate into the project:
+Navigate into the project directory:
 
 ```bash
 cd NetSleuth
 ```
 
-No external Python packages are currently required. The project uses Python's standard library.
+**Requirements:** Python 3. The current command-line project uses Python's standard library.
 
-## 🚀 Usage
+## 📊 Reporting
 
-Run the scanner:
+NetSleuth currently supports two report formats:
 
-```bash
-python3 netsleuth/scanner.py
-```
+- **TXT:** Human-readable report.
+- **JSON:** Structured report data.
 
-Enter the target host and port range when prompted.
+PDF report generation and automatic report listing on the web dashboard are planned improvements.
 
-Example:
+## 🌐 Web Dashboard
 
-```text
-Enter target IP or hostname: 127.0.0.1
-Enter starting port: 7990
-Enter ending port: 8010
-```
+The project includes a frontend dashboard with:
 
-## 📊 Sample Output
+- Home page
+- Reports page
+- About page
+- Navigation menu
+- Project information
 
-```text
-Scanning 127.0.0.1 from port 7990 to 8010
+The dashboard is currently a static frontend preview. Live data integration is not yet implemented.
 
-Port 8000 is OPEN (unknown) |
-Server: SimpleHTTP/0.6 Python/3.x
+## ⚠️ Current Limitations
 
-Scan complete!
-
-Reports saved successfully!
-TXT Report: reports/scan_report.txt
-JSON Report: reports/scan_report.json
-```
-
-## 📄 Scan Reports
-
-After a scan, NetSleuth generates:
-
-- `reports/scan_report.txt` – Human-readable scan report.
-- `reports/scan_report.json` – Structured scan data.
-
-The reports contain the target, port range, scan timestamp, and detected open ports.
-
-## ⚠️ Limitations
-
-- Currently supports TCP connect scanning, not UDP scanning.
-- Service names are based on the local system service database.
-- Banner grabbing is best-effort and depends on the target service's response.
-- It does not currently perform operating-system detection or advanced vulnerability analysis.
+- Currently focused on TCP-based functionality.
+- Service identification depends on the local system's service database.
+- Banner collection depends on the target service's response.
+- No advanced vulnerability assessment is currently implemented.
+- The web dashboard is not connected to the command-line project.
+- PDF report generation is planned.
 
 ## 🔐 Responsible Usage
 
-Use NetSleuth only on your own systems, localhost, or networks for which you have explicit authorization.
+NetSleuth is intended for educational purposes and authorized security assessment.
 
-## 🎯 Project Goal
+Only use security-testing functionality on your own systems, localhost, or networks for which you have explicit permission.
 
-This project is being developed as a practical learning experience in Python programming, computer networking, socket programming, and cybersecurity fundamentals.
+Never test systems or infrastructure without authorization.
+
+## 🎯 Project Goals
+
+The goal of NetSleuth is to develop practical knowledge of:
+
+- Python programming
+- Computer networking
+- Network security fundamentals
+- Security assessment concepts
+- Report generation and presentation
+- Web development and project documentation
+
+## 🚀 Future Improvements
+
+- Professional PDF report presentation
+- Improved dashboard design and branding
+- Better report organization
+- Security findings explanations
+- Risk and prevention recommendations
+- Enhanced project documentation
 
 ## 👨‍💻 Author
 
