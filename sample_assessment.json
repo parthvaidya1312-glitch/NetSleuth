@@ -1,0 +1,25 @@
+{
+  "schema": "netsleuth-assessment-v1",
+  "metadata": {
+    "target": "192.0.2.10",
+    "source": "Example external assessment tool",
+    "assessedAt": "2026-12-31",
+    "notes": "Illustrative sample only; not real assessment output."
+  },
+  "results": [
+    {
+      "port": 22,
+      "protocol": "TCP",
+      "service": "SSH",
+      "state": "open",
+      "details": "Example entry for format demonstration only."
+    },
+    {
+      "port": 443,
+      "protocol": "TCP",
+      "service": "HTTPS",
+      "state": "open",
+      "details": "Example entry for format demonstration only."
+    }
+  ]
+}

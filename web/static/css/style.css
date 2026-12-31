@@ -614,3 +614,62 @@ a {
         flex-direction: column;
     }
 }
+
+
+/* ---------- EXTERNAL ASSESSMENT IMPORT ---------- */
+.import-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+}
+.file-label {
+    color: #c8d8ed;
+    font-size: 13px;
+    font-weight: 700;
+}
+#importAssessmentBtn { min-width: 150px; }
+#importStatus {
+    margin-top: 15px;
+    color: #c5d6eb;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.report-metadata {
+    margin: 18px 0;
+    padding: 15px 18px;
+    border: 1px solid #263b59;
+    border-radius: 9px;
+    background: #0b1729;
+}
+.report-metadata p {
+    margin: 6px 0;
+    color: #b8c7d9;
+    font-size: 13px;
+}
+.report-metadata strong { color: #38bdf8; }
+button.download-btn {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+button.download-btn:focus-visible,
+.assessment-btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 3px;
+}
+@media print {
+    body { display: block; background: #fff; color: #111; }
+    .sidebar, .topbar, .cards, .report-downloads, .coming-soon,
+    .dashboard > footer { display: none !important; }
+    .dashboard { padding: 0; background: #fff; color: #111; }
+    .welcome-panel { border: 0; box-shadow: none; background: #fff; padding: 0; }
+    .welcome-panel h2, .welcome-panel p, .results-table td,
+    .results-table th { color: #111 !important; }
+    .results-table th { background: #eee; }
+    .results-table td { border-bottom: 1px solid #ccc; }
+}

@@ -1,11 +1,224 @@
-k
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NetSleuth | Reports</title>
+
     <link rel="stylesheet" href="../static/css/style.css">
+
+    <style>
+        /* Only affects the Reports page */
+        .report-pdf-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px;
+            margin-bottom: 20px;
+            background: #111c2e;
+            border: 1px solid #334155;
+            border-radius: 10px;
+        }
+
+        .report-pdf-header img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .report-pdf-header h2 {
+            color: #60a5fa;
+            margin: 0 0 7px;
+            font-size: 26px;
+        }
+
+        .report-pdf-header p {
+            color: #cbd5e1;
+            margin: 4px 0;
+        }
+
+        .report-pdf-metadata {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .report-pdf-metadata div {
+            background: #0b1424;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .report-pdf-metadata small {
+            display: block;
+            color: #93c5fd;
+            margin-bottom: 6px;
+        }
+
+        .report-pdf-metadata strong {
+            color: #f8fafc;
+        }
+
+        .report-pdf-notes {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .report-pdf-footer {
+            text-align: center;
+            border-top: 1px solid #334155;
+            padding-top: 12px;
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Screen layout */
+        #printArea {
+            display: block;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+
+            html,
+            body {
+                background: #0b1220 !important;
+                color: #e5e7eb !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .sidebar,
+            .topbar,
+            .cards,
+            .report-downloads,
+            .coming-soon,
+            footer {
+                display: none !important;
+            }
+
+            main.dashboard {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: none !important;
+                background: #0b1220 !important;
+            }
+
+            .welcome-panel#reportScreen {
+                display: none !important;
+            }
+
+            .welcome-panel#printArea {
+                display: block !important;
+                visibility: visible !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: #0b1220 !important;
+                color: #e5e7eb !important;
+                overflow: visible !important;
+                break-inside: auto !important;
+            }
+
+            #printArea * {
+                visibility: visible !important;
+            }
+
+            #printArea h2 {
+                color: #60a5fa !important;
+                margin-top: 0;
+            }
+
+            #printArea p {
+                color: #cbd5e1 !important;
+            }
+
+            #printArea .report-pdf-header {
+                background: #111c2e !important;
+                border: 1px solid #334155 !important;
+                break-inside: avoid;
+            }
+
+            #printArea .report-pdf-metadata div {
+                background: #0b1424 !important;
+                border: 1px solid #334155 !important;
+                break-inside: avoid;
+            }
+
+            #printArea .report-pdf-metadata small {
+                color: #93c5fd !important;
+            }
+
+            #printArea .report-pdf-metadata strong {
+                color: #f8fafc !important;
+            }
+
+            #printArea table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                background: #111c2e !important;
+                font-size: 9pt;
+            }
+
+            #printArea thead {
+                display: table-header-group;
+            }
+
+            #printArea th {
+                background: #1e3a5f !important;
+                color: white !important;
+                border: 1px solid #475569 !important;
+                padding: 9px !important;
+            }
+
+            #printArea td {
+                background: #111c2e !important;
+                color: #e2e8f0 !important;
+                border: 1px solid #334155 !important;
+                padding: 9px !important;
+                overflow-wrap: anywhere;
+            }
+
+            #printArea tr {
+                break-inside: avoid;
+            }
+
+            #printArea .report-pdf-notes {
+                color: #cbd5e1 !important;
+            }
+
+            #printArea .report-pdf-footer {
+                color: #94a3b8 !important;
+                border-top: 1px solid #334155 !important;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .report-pdf-metadata {
+                grid-template-columns: 1fr;
+            }
+
+            .report-pdf-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -18,14 +231,16 @@ k
         <nav>
             <ul>
                 <li><a href="index.html">Dashboard</a></li>
-                <li class="active"><a href="reports.html">Reports</a></li>
+                <li class="active">
+                    <a href="reports.html" aria-current="page">Reports</a>
+                </li>
                 <li><a href="about.html">About</a></li>
             </ul>
         </nav>
 
         <div class="sidebar-footer">
             Network Security Project<br>
-            Version 1.0
+            Version 1.1
         </div>
     </aside>
 
@@ -34,104 +249,378 @@ k
         <header class="topbar">
             <div>
                 <h1>Reports</h1>
-                <p>Access and download NetSleuth report files.</p>
+                <p>Generate reports from imported external assessment results.</p>
             </div>
 
             <div class="status">
                 <span class="status-dot"></span>
-                Reports Available
+                External Data Reporting
             </div>
         </header>
 
         <section class="cards">
-
             <div class="card">
-                <h3>PDF Report</h3>
-                <p class="card-text">PDF</p>
-                <small>Professional formatted report</small>
+                <h3>Report Formats</h3>
+                <p>3</p>
+                <small>JSON, TXT and printable PDF</small>
             </div>
 
             <div class="card">
-                <h3>Text Report</h3>
-                <p class="card-text">TXT</p>
-                <small>Human-readable report</small>
+                <h3>Data Source</h3>
+                <p class="card-text">Import</p>
+                <small>External assessment results</small>
             </div>
 
             <div class="card">
-                <h3>Data Report</h3>
-                <p class="card-text">JSON</p>
-                <small>Structured report data</small>
+                <h3>Live Scanning</h3>
+                <p class="card-text">Disabled</p>
+                <small>Not performed by this dashboard</small>
             </div>
-
         </section>
 
-        <section class="welcome-panel">
+        <section class="welcome-panel" id="reportScreen">
+            <h2>Current Assessment</h2>
 
-            <h2>Available Reports</h2>
-
-            <p>
-                Download the available NetSleuth report files below.
+            <p id="reportSummary">
+                Checking for imported assessment data...
             </p>
+
+            <div id="reportMetadata" class="report-metadata"></div>
 
             <div class="report-downloads">
 
-                <!-- PDF REPORT -->
                 <div class="report-item">
                     <div>
-                        <h3>NetSleuth Demo Report</h3>
-                        <p>PDF document | Dark-themed report</p>
+                        <h3>JSON Report</h3>
+                        <p>Structured copy of the imported assessment data.</p>
                     </div>
 
-                    <a class="download-btn"
-                       href="../static/reports/NetSleuth_Demo_Report.pdf"
-                       download>
-                        Download PDF
-                    </a>
-                </div>
-
-                <!-- TXT REPORT -->
-                <div class="report-item">
-                    <div>
-                        <h3>NetSleuth Text Report</h3>
-                        <p>TXT document | Text-based report</p>
-                    </div>
-
-                    <a class="download-btn"
-                       href="../static/reports/scan_report.txt"
-                       download>
-                        Download TXT
-                    </a>
-                </div>
-
-                <!-- JSON REPORT -->
-                <div class="report-item">
-                    <div>
-                        <h3>NetSleuth JSON Report</h3>
-                        <p>JSON document | Structured report data</p>
-                    </div>
-
-                    <a class="download-btn"
-                       href="../static/reports/scan_report.json"
-                       download>
+                    <button class="download-btn" id="downloadJson" type="button">
                         Download JSON
-                    </a>
+                    </button>
+                </div>
+
+                <div class="report-item">
+                    <div>
+                        <h3>Text Report</h3>
+                        <p>Human-readable summary and result listing.</p>
+                    </div>
+
+                    <button class="download-btn" id="downloadTxt" type="button">
+                        Download TXT
+                    </button>
+                </div>
+
+                <div class="report-item">
+                    <div>
+                        <h3>PDF Report</h3>
+                        <p>Open the print dialog and choose Save as PDF.</p>
+                    </div>
+
+                    <button class="download-btn" id="printReport" type="button">
+                        Print / Save PDF
+                    </button>
                 </div>
 
             </div>
 
             <p class="coming-soon">
-                These files are legacy demonstration reports.
-                They do not represent verified results from a live assessment.
+                Reports reflect only the external data imported into NetSleuth.
+                They do not verify the assessment independently or imply that
+                NetSleuth performed a scan.
             </p>
+        </section>
+
+        <section class="welcome-panel" id="printArea">
+
+            <div class="report-pdf-header">
+                <img src="../static/images/logo.png" alt="NetSleuth Logo">
+
+                <div>
+                    <h2>NetSleuth</h2>
+                    <p>Network Assessment Report</p>
+                    <p>Generated: <span id="generatedDate">—</span></p>
+                </div>
+            </div>
+
+            <h2>Assessment Information</h2>
+
+            <div id="pdfMetadata" class="report-pdf-metadata">
+                <div>
+                    <small>Target</small>
+                    <strong>—</strong>
+                </div>
+                <div>
+                    <small>Source</small>
+                    <strong>—</strong>
+                </div>
+                <div>
+                    <small>Assessment Date</small>
+                    <strong>—</strong>
+                </div>
+                <div>
+                    <small>Total Results</small>
+                    <strong>0</strong>
+                </div>
+            </div>
+
+            <h2>Assessment Results</h2>
+
+            <div id="printPreview">
+                <p>No imported assessment is currently available.</p>
+            </div>
+
+            <h2>Report Notes</h2>
+
+            <p id="pdfNotes" class="report-pdf-notes">
+                No additional notes provided.
+            </p>
+
+            <p class="report-pdf-notes">
+                This report contains assessment data imported into NetSleuth.
+                Results are not independently verified by this reporting interface.
+            </p>
+
+            <div class="report-pdf-footer">
+                NetSleuth | Network Assessment and Reporting Platform | 2026
+            </div>
 
         </section>
 
         <footer>
-            NetSleuth Project &copy; 2026 | Built for Learning
+            NetSleuth Project &copy; 2026 |
+            Network Assessment and Reporting Platform
         </footer>
 
     </main>
 
+    <script>
+    "use strict";
+
+    const KEY = "netsleuth.assessment.v1";
+
+    let assessment = null;
+
+    const summary = document.getElementById("reportSummary");
+    const metadataBox = document.getElementById("reportMetadata");
+    const preview = document.getElementById("printPreview");
+    const pdfMetadata = document.getElementById("pdfMetadata");
+
+    function safe(value) {
+        return String(value == null ? "" : value);
+    }
+
+    function loadAssessment() {
+        try {
+            const raw = localStorage.getItem(KEY);
+
+            if (!raw) {
+                throw new Error("No imported assessment found.");
+            }
+
+            assessment = JSON.parse(raw);
+
+            if (
+                assessment.schema !== "netsleuth-assessment-v1" ||
+                !assessment.metadata ||
+                !Array.isArray(assessment.results)
+            ) {
+                throw new Error("Stored assessment format is invalid.");
+            }
+
+            const metadata = assessment.metadata;
+
+            summary.textContent =
+                assessment.results.length +
+                " result(s) available for " +
+                (metadata.target || "unspecified target") + ".";
+
+            metadataBox.replaceChildren();
+
+            [
+                ["Target", metadata.target],
+                ["Source", metadata.source],
+                ["Assessment date", metadata.assessedAt]
+            ].forEach(pair => {
+                const p = document.createElement("p");
+                const strong = document.createElement("strong");
+
+                strong.textContent = pair[0] + ": ";
+
+                p.append(strong, document.createTextNode(
+                    safe(pair[1]) || "Not specified"
+                ));
+
+                metadataBox.appendChild(p);
+            });
+
+            renderPdfMetadata();
+            renderPreview();
+
+            document.getElementById("generatedDate").textContent =
+                new Date().toLocaleString();
+
+            document.getElementById("pdfNotes").textContent =
+                safe(metadata.notes) || "No additional notes provided.";
+
+        } catch (error) {
+            assessment = null;
+
+            summary.textContent =
+                error.message +
+                " Visit the Dashboard to import a supported JSON file.";
+
+            preview.textContent = "No assessment data available.";
+
+            pdfMetadata.textContent = "No assessment data available.";
+        }
+    }
+
+    function renderPdfMetadata() {
+        const metadata = assessment.metadata;
+
+        pdfMetadata.replaceChildren();
+
+        [
+            ["Target", metadata.target],
+            ["Source", metadata.source],
+            ["Assessment Date", metadata.assessedAt],
+            ["Total Results", assessment.results.length]
+        ].forEach(pair => {
+            const box = document.createElement("div");
+            const label = document.createElement("small");
+            const value = document.createElement("strong");
+
+            label.textContent = pair[0];
+            value.textContent = safe(pair[1]) || "Not specified";
+
+            box.append(label, value);
+            pdfMetadata.appendChild(box);
+        });
+    }
+
+    function renderPreview() {
+        preview.replaceChildren();
+
+        const heading = document.createElement("p");
+
+        heading.textContent =
+            "Source: " + safe(assessment.metadata.source) +
+            " | Assessment date: " + safe(assessment.metadata.assessedAt);
+
+        preview.appendChild(heading);
+
+        const table = document.createElement("table");
+        table.className = "results-table";
+
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+
+        ["Port", "Service", "State", "Details"].forEach(label => {
+            const th = document.createElement("th");
+            th.textContent = label;
+            headerRow.appendChild(th);
+        });
+
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+
+        assessment.results.forEach(item => {
+            const row = document.createElement("tr");
+
+            [
+                safe(item.port) + "/" + safe(item.protocol),
+                item.service,
+                item.state,
+                item.details || "—"
+            ].forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = safe(value);
+                row.appendChild(td);
+            });
+
+            tbody.appendChild(row);
+        });
+
+        table.appendChild(tbody);
+        preview.appendChild(table);
+    }
+
+    function requireData() {
+        if (!assessment) {
+            alert("Import assessment results from the Dashboard first.");
+            return false;
+        }
+
+        return true;
+    }
+
+    function download(name, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+
+        a.href = url;
+        a.download = name;
+
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("downloadJson").addEventListener("click", () => {
+        if (!requireData()) return;
+
+        download(
+            "NetSleuth_Assessment_Report.json",
+            JSON.stringify(assessment, null, 2),
+            "application/json"
+        );
+    });
+
+    document.getElementById("downloadTxt").addEventListener("click", () => {
+        if (!requireData()) return;
+
+        const lines = [
+            "NETSLEUTH ASSESSMENT REPORT",
+            "==========================",
+            "Target: " + assessment.metadata.target,
+            "Source: " + assessment.metadata.source,
+            "Assessment date: " + assessment.metadata.assessedAt,
+            "Result entries: " + assessment.results.length,
+            "",
+            "PORT | PROTOCOL | SERVICE | STATE | DETAILS",
+            ...assessment.results.map(r =>
+                [
+                    r.port,
+                    r.protocol,
+                    r.service,
+                    r.state,
+                    r.details
+                ].map(safe).join(" | ")
+            )
+        ];
+
+        download(
+            "NetSleuth_Assessment_Report.txt",
+            lines.join("\n"),
+            "text/plain"
+        );
+    });
+
+    document.getElementById("printReport").addEventListener("click", () => {
+        if (requireData()) {
+            window.print();
+        }
+    });
+
+    loadAssessment();
+    </script>
+
 </body>
 </html>
-
