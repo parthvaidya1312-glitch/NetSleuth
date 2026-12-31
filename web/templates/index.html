@@ -41,9 +41,11 @@
 
             <div class="status">
                 <span class="status-dot"></span>
-                Frontend Preview
+                Frontend Demo
             </div>
         </header>
+
+        <!-- Dashboard Cards -->
 
         <section class="cards">
 
@@ -67,20 +69,183 @@
 
         </section>
 
+        <!-- Target Assessment -->
+
         <section class="welcome-panel">
-            <h2>Welcome to NetSleuth</h2>
+
+            <h2>Target Assessment</h2>
 
             <p>
-                NetSleuth is a Python-based cybersecurity learning
-                project designed to explore network security concepts.
-                It includes a command-line component and a web-based
-                dashboard interface.
+                Enter target details and select a port range
+                to preview the assessment configuration.
             </p>
 
-            <p class="coming-soon">
-                Dashboard preview: Static frontend. Live dashboard
-                functionality is not yet available.
+            <div class="demo-notice">
+                DEMONSTRATION MODE — NO LIVE NETWORK SCANNING
+            </div>
+
+            <form id="assessmentForm">
+
+                <div class="form-group">
+
+                    <label for="targetType">Target Type</label>
+
+                    <select id="targetType">
+                        <option value="IP Address">IP Address</option>
+                        <option value="Domain">Domain</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="target">
+                        Target IP Address / Domain
+                    </label>
+
+                    <input
+                        type="text"
+                        id="target"
+                        placeholder="Example: 192.168.1.1"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="portPreset">
+                        Port Range Preset
+                    </label>
+
+                    <select id="portPreset">
+
+                        <option value="1-100">Common Ports (1–100)</option>
+                        <option value="1-1000">First 1000 Ports</option>
+                        <option value="custom">Custom Range</option>
+
+                    </select>
+
+                </div>
+
+                <div class="port-inputs">
+
+                    <div class="form-group">
+
+                        <label for="startPort">Start Port</label>
+
+                        <input
+                            type="number"
+                            id="startPort"
+                            value="1"
+                            min="1"
+                            max="65535"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="endPort">End Port</label>
+
+                        <input
+                            type="number"
+                            id="endPort"
+                            value="100"
+                            min="1"
+                            max="65535"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="assessment-btn">
+                    Preview Assessment
+                </button>
+
+            </form>
+
+            <!-- Configuration Preview -->
+
+            <div id="previewMessage" class="preview-message" hidden>
+
+                <h3>Assessment Configuration Preview</h3>
+
+                <p>
+                    <strong>Target Type:</strong>
+                    <span id="resultType"></span>
+                </p>
+
+                <p>
+                    <strong>Target:</strong>
+                    <span id="resultTarget"></span>
+                </p>
+
+                <p>
+                    <strong>Port Range:</strong>
+                    <span id="resultPorts"></span>
+                </p>
+
+                <p>
+                    <strong>Configuration Status:</strong>
+                    <span>Submitted successfully</span>
+                </p>
+
+                <p class="coming-soon">
+                    This is a configuration preview only.
+                    No network connection or scanning was performed.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Assessment Results -->
+
+        <section class="welcome-panel">
+
+            <h2>Assessment Results</h2>
+
+            <p>
+                Verified assessment data will appear here
+                when it is available.
             </p>
+
+            <div class="table-wrapper">
+
+                <table class="results-table">
+
+                    <thead>
+                        <tr>
+                            <th>Port</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsTableBody">
+
+                        <tr>
+                            <td colspan="4" style="text-align: center;">
+                                No verified assessment results available.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="coming-soon">
+                Results are not generated from the configuration preview.
+                No fictional or unverified findings are displayed.
+            </p>
+
         </section>
 
         <footer>
@@ -88,6 +253,101 @@
         </footer>
 
     </main>
+
+    <script>
+
+        const form = document.getElementById("assessmentForm");
+
+        const preset = document.getElementById("portPreset");
+
+        const startPort = document.getElementById("startPort");
+
+        const endPort = document.getElementById("endPort");
+
+        const previewMessage = document.getElementById("previewMessage");
+
+
+        // Port range presets
+
+        preset.addEventListener("change", function () {
+
+            if (preset.value === "1-100") {
+
+                startPort.value = 1;
+                endPort.value = 100;
+
+            }
+
+            else if (preset.value === "1-1000") {
+
+                startPort.value = 1;
+                endPort.value = 1000;
+
+            }
+
+        });
+
+
+        // Configuration preview
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const target = document.getElementById("target").value.trim();
+
+            const targetType = document.getElementById("targetType").value;
+
+            const start = Number(startPort.value);
+
+            const end = Number(endPort.value);
+
+
+            if (!target) {
+
+                alert("Please enter a target.");
+                return;
+
+            }
+
+
+            if (
+                !Number.isInteger(start) ||
+                !Number.isInteger(end) ||
+                start < 1 ||
+                end > 65535 ||
+                start > end
+            ) {
+
+                alert("Please enter a valid port range between 1 and 65535.");
+                return;
+
+            }
+
+
+            // Display submitted configuration
+
+            document.getElementById("resultType").textContent = targetType;
+
+            document.getElementById("resultTarget").textContent = target;
+
+            document.getElementById("resultPorts").textContent =
+                start + " - " + end;
+
+
+            previewMessage.hidden = false;
+
+
+            previewMessage.scrollIntoView({
+
+                behavior: "smooth",
+                block: "nearest"
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>

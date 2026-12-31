@@ -1,4 +1,4 @@
-
+k
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,9 +11,9 @@
 <body>
 
     <aside class="sidebar">
-       <div class="logo">
-          <img src="../static/images/logo.png" alt="NetSleuth Logo">
-      </div>
+        <div class="logo">
+            <img src="../static/images/logo.png" alt="NetSleuth Logo">
+        </div>
 
         <nav>
             <ul>
@@ -34,49 +34,96 @@
         <header class="topbar">
             <div>
                 <h1>Reports</h1>
-                <p>Project report information and history.</p>
+                <p>Access and download NetSleuth report files.</p>
             </div>
 
             <div class="status">
                 <span class="status-dot"></span>
-                Reports Section
+                Reports Available
             </div>
         </header>
 
         <section class="cards">
 
             <div class="card">
-                <h3>Report Format</h3>
+                <h3>PDF Report</h3>
+                <p class="card-text">PDF</p>
+                <small>Professional formatted report</small>
+            </div>
+
+            <div class="card">
+                <h3>Text Report</h3>
                 <p class="card-text">TXT</p>
-                <small>Text report format</small>
+                <small>Human-readable report</small>
             </div>
 
             <div class="card">
-                <h3>Data Format</h3>
+                <h3>Data Report</h3>
                 <p class="card-text">JSON</p>
-                <small>Structured report format</small>
-            </div>
-
-            <div class="card">
-                <h3>Report Status</h3>
-                <p class="card-text">Available</p>
-                <small>Report files are stored locally</small>
+                <small>Structured report data</small>
             </div>
 
         </section>
 
         <section class="welcome-panel">
-            <h2>Report History</h2>
+
+            <h2>Available Reports</h2>
 
             <p>
-                NetSleuth supports report generation in TXT
-                and JSON formats.
+                Download the available NetSleuth report files below.
             </p>
 
+            <div class="report-downloads">
+
+                <!-- PDF REPORT -->
+                <div class="report-item">
+                    <div>
+                        <h3>NetSleuth Demo Report</h3>
+                        <p>PDF document | Dark-themed report</p>
+                    </div>
+
+                    <a class="download-btn"
+                       href="../static/reports/NetSleuth_Demo_Report.pdf"
+                       download>
+                        Download PDF
+                    </a>
+                </div>
+
+                <!-- TXT REPORT -->
+                <div class="report-item">
+                    <div>
+                        <h3>NetSleuth Text Report</h3>
+                        <p>TXT document | Text-based report</p>
+                    </div>
+
+                    <a class="download-btn"
+                       href="../static/reports/scan_report.txt"
+                       download>
+                        Download TXT
+                    </a>
+                </div>
+
+                <!-- JSON REPORT -->
+                <div class="report-item">
+                    <div>
+                        <h3>NetSleuth JSON Report</h3>
+                        <p>JSON document | Structured report data</p>
+                    </div>
+
+                    <a class="download-btn"
+                       href="../static/reports/scan_report.json"
+                       download>
+                        Download JSON
+                    </a>
+                </div>
+
+            </div>
+
             <p class="coming-soon">
-                This page is currently a static preview.
-                Automatic report listing is not implemented.
+                These files are legacy demonstration reports.
+                They do not represent verified results from a live assessment.
             </p>
+
         </section>
 
         <footer>
